@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connecting to QuickBooks Customer Sync…</title>
+<style>
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    background:#0f1729;color:#eaf0fb;display:flex;min-height:100vh;align-items:center;justify-content:center}
+  .box{max-width:460px;text-align:center;padding:28px}
+  h1{font-size:19px;margin:0 0 8px}
+  p{color:#93a3c4;font-size:14px;line-height:1.5;margin:0 0 14px}
+  a{color:#7aa7ff}
+</style>
+</head>
+<body>
+  <div class="box">
+    <h1>Finishing sign-in…</h1>
+    <p>Handing your QuickBooks connection back to the app on your computer. You can close this tab once it returns to the app.</p>
+    <p id="fallback" style="display:none">
+      If nothing happens, click here:
+      <a id="link" href="#">continue to the app</a>.
+    </p>
+  </div>
+<script>
+  // Forward QuickBooks' response (code, state, realmId) to the local app.
+  // The port must match the "Redirect port" set in the app (default 8080).
+  (function () {
+    var PORT = 8080;
+    var target = "http://localhost:" + PORT + "/callback" + window.location.search;
+    var link = document.getElementById("link");
+    link.href = target;
+    document.getElementById("fallback").style.display = "block";
+    try { window.location.replace(target); }
+    catch (e) { /* user can click the fallback link */ }
+  })();
+</script>
+</body>
+</html>
